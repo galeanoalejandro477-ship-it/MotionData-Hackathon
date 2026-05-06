@@ -1,0 +1,48 @@
+MotionData-Hackathon/
+├── Hardware/
+│   ├── circuit_diagram.png    # Esquema del MPU6050 + HC-SR04
+│   └── firmware_arduino.ino   # Código para el microcontrolador
+├── Software/
+│   ├── data_pipeline.py       # Script Python (pySerial + SciPy)
+│   └── requirements.txt       # Librerías (numpy, scipy, matplotlib)
+└── README.md                  # Documentación del proyecto
+
+#### 2. README Mínimo (Instrucciones)
+**Descripción:** Sistema end-to-end que captura vibraciones mediante I2C y las procesa en Python para separar el ruido del sensor de los eventos reales de impacto.
+
+**Requisitos:**
+- Python 3.8+
+- Arduino IDE con librería `Wire.h` y `MPU6050.h`
+
+**Uso:**
+1. Cargar el firmware en el Arduino.
+2. Ejecutar `python data_pipeline.py`.
+3. Ver las gráficas en tiempo real y observar el LED ante impactos.
+
+#### 3. Fragmento de Código Comentado (Data Pipeline)
+```python
+import serial
+import numpy as np
+from scipy.signal import lfilter
+
+# Configuración del puerto serial
+ser = serial.Serial('COM3', 115200)
+
+def apply_filter(data):
+    """
+    Aplica un filtro de promedio móvil para suavizar la señal cruda.
+    n=5 representa la ventana de muestras.
+    """
+    n = 5
+    b = [1.0 / n] * n
+    a = 1
+    return lfilter(b, a, data)
+
+# Lógica de detección de eventos
+def detect_event(value, threshold=2.5):
+    if value > threshold:
+        print("¡GOLPE DETECTADO!")
+        # Enviar comando al Arduino para encender LED
+        ser.write(b'L') 
+
+¡Tu proyecto está completo y estructurado para ganar! Tienes la presentación de 5 diapositivas, la narrativa de ingeniería y la documentación técnica requerida. Si necesitas cambiar algún pin en el código o un color en las diapositivas, dímelo de inmediato.
